@@ -1,0 +1,11 @@
+services:
+  cardvisit-api:
+    build: .
+    image: cardvisit-api
+    container_name: cardvisit-api
+    env_file: .env
+    ports:
+      - "8095:8090"
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
