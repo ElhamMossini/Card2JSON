@@ -1,0 +1,82 @@
+{
+  "info": {
+    "name": "kartvizit-api",
+    "description": "Card2JSON: business card photo → JSON.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8090"
+    },
+    {
+      "key": "apiKey",
+      "value": ""
+    },
+    {
+      "key": "resultId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Read business card (POST /v1/card)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{apiKey}}",
+            "disabled": true
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": []
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/v1/card"
+      }
+    },
+    {
+      "name": "List results (GET /v1/results)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{apiKey}}",
+            "disabled": true
+          }
+        ],
+        "url": "{{baseUrl}}/v1/results"
+      }
+    },
+    {
+      "name": "Get result (GET /v1/results/{{resultId}})",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{apiKey}}",
+            "disabled": true
+          }
+        ],
+        "url": "{{baseUrl}}/v1/results/{{resultId}}"
+      }
+    },
+    {
+      "name": "Health check (GET /health)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    }
+  ]
+}

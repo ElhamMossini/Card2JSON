@@ -1,0 +1,21 @@
+# Files that must NOT go into the Docker image
+
+# Build output (rebuilt inside the image)
+target
+
+# Git history
+.git
+
+# Secret settings: keys never go into the image, they are given at run time
+.env
+.env.*
+!.env.example
+
+# Stored results (mounted as a folder at run time)
+data
+
+# Unneeded files
+.DS_Store
+*.pdf
+*.zip
+*.log

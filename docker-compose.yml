@@ -1,0 +1,11 @@
+services:
+  kartvizit-api:
+    build: .
+    image: kartvizit-api
+    container_name: kartvizit-api
+    env_file: .env
+    ports:
+      - "8095:8090"
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
